@@ -19,14 +19,14 @@ Pentbox bildet dabei keinen vollständigen echten Dienst nach. Der Honeypot eign
 
 ## 3. Verwendete Umgebung
 
-| Komponente | Verwendung |
-|---|---|
-| Docker | Bereitstellung der isolierten Testumgebung |
-| Kali Linux Rolling | Betriebssystem der beiden Container |
-| Pentbox 1.8 | Honeypot auf dem Zielsystem |
-| Ruby | Ausführung von Pentbox |
-| curl | Senden einer HTTP-Anfrage an den Honeypot |
-| ping | Prüfung der Netzwerkverbindung zwischen den Containern |
+| Komponente         | Verwendung                                             |
+| ------------------ | ------------------------------------------------------ |
+| Docker             | Bereitstellung der isolierten Testumgebung             |
+| Kali Linux Rolling | Betriebssystem der beiden Container                    |
+| Pentbox 1.8        | Honeypot auf dem Zielsystem                            |
+| Ruby               | Ausführung von Pentbox                                 |
+| curl               | Senden einer HTTP-Anfrage an den Honeypot              |
+| ping               | Prüfung der Netzwerkverbindung zwischen den Containern |
 
 ## 4. Kali-Container erstellen
 
