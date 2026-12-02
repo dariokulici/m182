@@ -4,6 +4,6 @@ In diesem Repository sind Aufgaben des Moduls dokumentiert.
 <br>
 
 ### 📝 Aufträge
-- [🖕 Enumeration & Fingerprinting](Fingerprinting-Enumeration/auftrag.md)
+- [ Enumeration & Fingerprinting](Fingerprinting-Enumeration/auftrag.md)
 - [🍯 Pentbox Honeypot](Honeypots/auftrag.md) 
 - [🛡️ Monitoring mit Wazuh](Monitoring/auftrag.md) 
