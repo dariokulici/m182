@@ -23,3 +23,4 @@ Erfassen der IKT Betriebsmittel, dazu gehört Hardware, Software, Stromversorgun
 Einführen von Zugangskontrollen, um den Zugang zu Daten einzuschränken. Durchführen von Patch Management, um Sicherheitslücken so schnell wie möglich zu schliessen. Durchführen von Datensicherungen der vorhandenen Daten. Schulung der Mitarbeiter, um Sicherheitsvorfälle präventiv zu minimieren. 
 
 #### Erkennen
+Monitoring der Netzwerke und der Systeme, um frühzeitig Sicherheitsvorfälle zu erkennen. 
