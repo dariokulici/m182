@@ -7,3 +7,4 @@ In diesem Repository sind Aufgaben des Moduls dokumentiert.
 - [👉 Enumeration & Fingerprinting](Fingerprinting-Enumeration/auftrag.md)
 - [🍯 Pentbox Honeypot](Honeypots/auftrag.md) 
 - [🛡️ Monitoring mit Wazuh](Monitoring/auftrag.md) 
+- [📜 IKT Minimalstandard](IKT-Minimalstandard/auftrag.md) 

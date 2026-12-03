@@ -60,7 +60,7 @@ Nach dem erfolgreichen Start waren die zentralen Komponenten von Wazuh bereits i
 
 ### Screenshot 1 – Wazuh VM in Oracle VirtualBox
 
-_Ein potenziell unsicherer Link wurde entfernt._
+<img src="media/01vboxvm.png" alt="vboxvm" width="900">
 
 _Abbildung 1: Importierte und gestartete Wazuh-VM in Oracle VirtualBox._
 
@@ -127,7 +127,7 @@ Nach kurzer Zeit erschien mein Host-Gerät im Wazuh Dashboard und wurde dort als
 
 ### Screenshot 2 – Eigenes Gerät als verbundener Wazuh-Agent
 
-<img src="media/01vboxvm.png" alt="vboxvm" width="900">
+<img src="media/02wazuhoverview.png" alt="02wazuhoverview" width=1000%>
 
 _Abbildung 2: Mein Host-Gerät wird im Wazuh Dashboard als aktiver Agent angezeigt._
 
