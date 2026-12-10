@@ -8,3 +8,4 @@ In diesem Repository sind Aufgaben des Moduls dokumentiert.
 - [🍯 Pentbox Honeypot](Honeypots/auftrag.md) 
 - [🛡️ Monitoring mit Wazuh](Monitoring/auftrag.md) 
 - [📜 IKT Minimalstandard](IKT-Minimalstandard/auftrag.md) 
+- [⚠️ Risikoanalyse](Risikoanalyse/auftrag.md) 
