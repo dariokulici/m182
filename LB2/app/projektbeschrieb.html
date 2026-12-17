@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Projektbeschreibung · Nmap verstehen</title>
+<meta name="claude:search" content="Projektbeschreibung zum Modul 182, LB2: Thema 6.4 Nmap (Network Mapper). Enthält gewähltes Thema, Vorgehen bei der Erarbeitung, inhaltliche Schwerpunkte, geplantes Lernprodukt und Präsentation, Abgrenzung und Ziel – als gestaltete Dokumentseite mit Abschnittsnavigation.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600;7..72,700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top">
+  <a class="brand" href="index.html">Nmap verstehen</a>
+  <nav class="scroll" aria-label="Seiten">
+    <a href="index.html">Start</a>
+    <a href="grundlagen.html">Grundlagen</a>
+    <a href="funktionsweise.html">Funktionsweise</a>
+    <a href="portzustaende.html">Portzustände</a>
+    <a href="simulation.html">Simulation</a>
+    <a href="praxis.html">Praxis</a>
+    <a href="interpretation.html">Interpretation</a>
+    <a href="sicherheit.html">Sicherheit</a>
+    <a href="quiz.html">Quiz</a>
+    <a href="vorgehen.html">Vorgehen</a>
+  </nav>
+</header>
+
+<main>
+<section class="band pb-hero">
+  <div class="wrap">
+    <p class="crumb"><a href="index.html">Start</a> › Projektbeschreibung</p>
+    <h1>Projektbeschreibung M182 LB2: Netzwerksicherheit mit Nmap</h1>
+    <nav class="pb-toc scroll" aria-label="Abschnitte">
+      <a href="#gewaehltes-thema">Gewähltes Thema</a>
+      <a href="#vorgehen-bei-der-erarbeitung">Vorgehen</a>
+      <a href="#inhaltliche-schwerpunkte">Schwerpunkte</a>
+      <a href="#lernprodukt-und-praesentation">Lernprodukt</a>
+      <a href="#abgrenzung">Abgrenzung</a>
+      <a href="#ziel">Ziel</a>
+    </nav>
+  </div>
+</section>
+
+<article class="band pb">
+  <div class="wrap pb-body">
+
+    <section class="pb-sec" id="gewaehltes-thema">
+      <h2>Gewähltes Thema</h2>
+      <p class="pb-topic"><strong>Thema 6.4: Nmap (Network Mapper)</strong></p>
+      <p>Im Projekt beschäftigen wir uns mit Nmap, einem Werkzeug zur Untersuchung von Netzwerken und zur Erkennung erreichbarer Geräte, offener Ports und angebotener Netzwerkdienste. Der Schwerpunkt liegt darauf, wie solche Informationen zur Beurteilung der Systemsicherheit eingesetzt werden können.</p>
+      <p>Offene Ports sind nicht automatisch Sicherheitslücken. Sie zeigen jedoch, welche Dienste über das Netzwerk erreichbar sind. Wir untersuchen deshalb, wie Nmap diese Informationen ermittelt, wie die Ergebnisse richtig interpretiert werden und welche Schlussfolgerungen für die Absicherung eines Systems sinnvoll sind.</p>
+    </section>
+
+    <section class="pb-sec" id="vorgehen-bei-der-erarbeitung">
+      <h2>Vorgehen bei der Erarbeitung</h2>
+      <ol class="pb-steps">
+        <li><p>Zuerst erarbeiten wir die technischen Grundlagen, die für das Verständnis von Nmap notwendig sind. Dazu gehören IP-Adressen, TCP und UDP, Ports, Netzwerkdienste sowie der TCP-Verbindungsaufbau. Anschliessend befassen wir uns mit der Funktionsweise verschiedener Nmap-Scans und den möglichen Ergebnissen, insbesondere den Portzuständen <code>open</code>, <code>closed</code> und <code>filtered</code>.</p></li>
+        <li><p>Im praktischen Teil richten wir eine kontrollierte Testumgebung ein und führen dort verschiedene Scans durch. Wir vergleichen beispielsweise einen einfachen Portscan mit einer Diensterkennung und dokumentieren die Ausgaben. Die Scans erfolgen ausschliesslich auf eigenen oder ausdrücklich freigegebenen Systemen. Anhand der Resultate erklären wir, welche Informationen ein Scan liefert und wo seine Grenzen liegen.</p></li>
+        <li><p>Danach verbinden wir die Ergebnisse mit dem Thema Systemsicherheit: Wir zeigen, warum unnötig erreichbare Dienste ein Risiko darstellen können und welche Massnahmen, etwa das Deaktivieren nicht benötigter Dienste oder passende Firewall-Regeln, die Angriffsfläche reduzieren können.</p></li>
+      </ol>
+    </section>
+
+    <section class="pb-sec" id="inhaltliche-schwerpunkte">
+      <h2>Inhaltliche Schwerpunkte</h2>
+      <ul class="pb-focus">
+        <li><strong>Netzwerkgrundlagen:</strong> IP-Adressen, TCP/UDP, Ports und Dienste</li>
+        <li><strong>Funktionsweise von Nmap:</strong> Host-Erkennung, Portscans und Diensterkennung</li>
+        <li><strong>Interpretation:</strong> Bedeutung und Grenzen der Scanergebnisse</li>
+        <li><strong>Praxis:</strong> Durchführung und Auswertung von Scans in einer Testumgebung</li>
+        <li><strong>Systemsicherheit:</strong> Erkennen unnötig erreichbarer Dienste und mögliche Schutzmassnahmen</li>
+      </ul>
+    </section>
+
+    <section class="pb-sec" id="lernprodukt-und-praesentation">
+      <h2>Geplantes Lernprodukt und Präsentation</h2>
+      <p>Als Lernprodukt erstellen wir eine <strong>interaktive Webseite</strong>, welche die Grundlagen verständlich erklärt und die Ergebnisse der praktischen Versuche zeigt. Eine schrittweise Portscan-Simulation und ein kurzes Wissensquiz sollen das Verständnis unterstützen. Die Simulation wird klar von den tatsächlich durchgeführten Scans unterschieden.</p>
+      <p>In der abschliessenden Präsentation stellen wir die wichtigsten Grundlagen vor, führen einen vorbereiteten Scan in der Testumgebung vor und erklären dessen Resultate. Die Vorstellung wird auf <strong>maximal zehn Minuten</strong> ausgelegt.</p>
+    </section>
+
+    <section class="pb-sec pb-limit" id="abgrenzung">
+      <h2>Abgrenzung</h2>
+      <p>Das Projekt konzentriert sich auf die Erkennung und Bewertung erreichbarer Netzwerkdienste. Das Ausnutzen von Sicherheitslücken, Angriffe auf fremde Systeme und eine umfassende Penetrationstest-Methodik sind nicht Bestandteil der Arbeit.</p>
+    </section>
+
+    <section class="pb-sec pb-goal" id="ziel">
+      <h2>Ziel</h2>
+      <p>Am Ende sollen die Mitschülerinnen und Mitschüler verstehen, <strong>was Nmap untersucht, wie typische Scanergebnisse zustande kommen und wie diese bei der Absicherung von IT-Systemen helfen können</strong>. Die Dokumentation soll so aufgebaut sein, dass die Inhalte auch ohne zusätzliche Erklärung nachvollziehbar sind.</p>
+    </section>
+
+  </div>
+</article>
+</main>
+
+<nav class="band pager" aria-label="Weiterblättern">
+  <div class="wrap pager-in">
+    <a class="pg prev" href="index.html"><small>Zurück</small>Startseite</a>
+    <a class="pg mid" href="index.html#inhalt">Inhaltsverzeichnis</a>
+    <a class="pg next" href="vorgehen.html"><small>Weiter</small>Vorgehen</a>
+  </div>
+</nav>
+
+<footer class="band foot">
+  <div class="wrap">Lernprodukt Modul 182 · LB2 · Thema 6.4: Nmap (Network Mapper) · <a href="index.html#inhalt">Inhaltsverzeichnis</a></div>
+</footer>
+
+</body>
+</html>

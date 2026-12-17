@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Vorgehen · Nmap verstehen</title>
-<meta name="claude:search" content="Vorgehen – Teil der Lernseite Nmap verstehen (Modul 182). Dokumentiert, wie die Webseite entstanden ist: eigene Ideen und Recherche, Umsetzung mit KI-Unterstützung, Arbeitsschritte als Zeitstrahl mit den verwendeten Aufträgen, technischer Aufbau und Qualitätssicherung.">
+<meta name="claude:search" content="Vorgehen – Teil der Lernseite Nmap verstehen (Modul 182). Dokumentiert, wie die Webseite entstanden ist: eigene Ideen und Recherche, Umsetzung mit KI-Unterstützung, technischer Aufbau und Qualitätssicherung.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600;7..72,700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
@@ -68,76 +68,6 @@
 
 <section class="band alt">
   <div class="wrap">
-    <h2 id="arbeitsschritte">Arbeitsschritte</h2>
-    <p class="narrow">Wähle einen Schritt aus. Bei den Schritten mit KI steht unser Auftrag im Wortlaut, so wie wir ihn eingegeben haben.</p>
-    <div class="vg">
-      <div class="vg-steps" id="vgSteps" role="tablist" aria-label="Arbeitsschritte" aria-orientation="vertical">
-        <button type="button" role="tab" data-p="s1" aria-selected="false" class="done"><span class="vg-n">1</span><span class="vg-t">Thema und Projektbeschreibung</span></button>
-        <button type="button" role="tab" data-p="s2" aria-selected="false" class="done"><span class="vg-n">2</span><span class="vg-t">Einarbeitung in die Thematik</span></button>
-        <button type="button" role="tab" data-p="s3" aria-selected="false" class="done"><span class="vg-n">3</span><span class="vg-t">Erste Version mit KI erzeugen</span></button>
-        <button type="button" role="tab" data-p="s4" aria-selected="false" class="done"><span class="vg-n">4</span><span class="vg-t">Prüfen und Struktur festlegen</span></button>
-        <button type="button" role="tab" data-p="s5" aria-selected="false" class="done"><span class="vg-n">5</span><span class="vg-t">Interaktive Elemente ausbauen und Vorgehen dokumentieren</span></button>
-        <button type="button" role="tab" data-p="s6" aria-selected="false" class="open"><span class="vg-n">6</span><span class="vg-t">Scans in der Testumgebung</span></button>
-        <button type="button" role="tab" data-p="s7" aria-selected="false" class="open"><span class="vg-n">7</span><span class="vg-t">Präsentation</span></button>
-      </div>
-      <div class="vg-panels">
-      <div class="vg-panel" id="s1" role="tabpanel">
-        <p class="vg-meta"><span class="who w-wir">Wir</span><span class="stt done">erledigt</span></p>
-        <h3>Thema und Projektbeschreibung</h3>
-        <p>Wir haben das Thema <b>6.4 Nmap</b> gewählt und die Projektbeschreibung selbst verfasst. Darin haben wir festgelegt:</p>
-  <ul><li>die inhaltlichen Schwerpunkte: Netzwerkgrundlagen, Funktionsweise, Interpretation, Praxis, Systemsicherheit</li>
-  <li>das Lernprodukt: eine interaktive Webseite mit schrittweiser Portscan-Simulation und Wissensquiz</li>
-  <li>die klare Trennung zwischen Simulation und echten Scans</li>
-  <li>die Abgrenzung: keine Exploits, keine Angriffe auf fremde Systeme</li></ul>
-  <p><a href="projektbeschrieb.md">Projektbeschreibung öffnen</a></p>
-      </div>
-      <div class="vg-panel" id="s2" role="tabpanel">
-        <p class="vg-meta"><span class="who w-wir">Wir</span><span class="stt done">erledigt</span></p>
-        <h3>Einarbeitung in die Thematik</h3>
-        <p>Bevor etwas gebaut wurde, haben wir uns mit den Grundlagen auseinandergesetzt: IP-Adressen, TCP und UDP, Ports und Dienste, der TCP-Handshake sowie die Portzustände und Scan-Techniken von Nmap.</p>
-  <p>Wichtigste Quellen waren der <a href="https://nmap.org/book/man.html">Nmap Reference Guide</a> und das Kapitel <a href="https://nmap.org/book/man-port-scanning-basics.html">Port Scanning Basics</a>. Dieses Wissen brauchten wir, um der KI präzise Vorgaben zu machen und ihre Ergebnisse beurteilen zu können.</p>
-      </div>
-      <div class="vg-panel" id="s3" role="tabpanel">
-        <p class="vg-meta"><span class="who w-ki">Wir + KI</span><span class="stt done">erledigt</span></p>
-        <h3>Erste Version mit KI erzeugen</h3>
-        <p>Wir haben die KI beauftragt, aus unserer Projektbeschreibung eine Webseite zu bauen. Die Vorgaben kamen vollständig aus unserem Dokument; die KI hat sie in HTML, CSS und JavaScript umgesetzt.</p>
-        <div class="term"><div class="term-bar"><span>Unser Auftrag an die KI</span><button type="button" class="copy vg-copy">Kopieren</button></div><pre class="mono prompt">Baue eine interaktive Webseite anhand des Auftrags in projektbeschrieb.md</pre></div>
-        <p class="vg-res"><b>Ergebnis:</b> Eine einseitige Webseite mit allen Schwerpunkten: Grundlagen, Funktionsweise, Portzustände, Simulation, Praxis-Bereich (leer, für echte Resultate), Interpretation, Sicherheit und Quiz.</p>
-      </div>
-      <div class="vg-panel" id="s4" role="tabpanel">
-        <p class="vg-meta"><span class="who w-ki">Wir + KI</span><span class="stt done">erledigt</span></p>
-        <h3>Prüfen und Struktur festlegen</h3>
-        <p>Wir haben die erste Version durchgesehen und entschieden, dass eine einzige lange Seite für die Präsentation und zum Nachlesen unpraktisch ist. Wir wollten eigene Seiten pro Kapitel, eine Übersicht und ein Inhaltsverzeichnis. Danach haben wir auch selbst Texte angepasst.</p>
-        <div class="term"><div class="term-bar"><span>Unser Auftrag an die KI</span><button type="button" class="copy vg-copy">Kopieren</button></div><pre class="mono prompt">Baue ein Inhaltsverzeichnis, Erstelle für die Tabs oben separate html pages, auf die zugegriffen wird. auf der homepage soll eine übersicht der ressourcen sein. Hau das alles in einen neuen Branch</pre></div>
-        <p class="vg-res"><b>Ergebnis:</b> Startseite mit Ressourcen-Übersicht und Inhaltsverzeichnis, eine HTML-Seite pro Kapitel, Navigation zwischen den Seiten, alles auf einem eigenen Git-Branch.</p>
-      </div>
-      <div class="vg-panel" id="s5" role="tabpanel">
-        <p class="vg-meta"><span class="who w-ki">Wir + KI</span><span class="stt done">erledigt</span></p>
-        <h3>Interaktive Elemente ausbauen und Vorgehen dokumentieren</h3>
-        <p>Wir haben festgelegt, dass das Vorgehen offen dokumentiert wird und dass die Themen, die man am besten durch Ausprobieren versteht, komplexere interaktive Elemente erhalten.</p>
-        <div class="term"><div class="term-bar"><span>Unser Auftrag an die KI</span><button type="button" class="copy vg-copy">Kopieren</button></div><pre class="mono prompt">Füge eine neue Seite hinzu wo das Vorgehen dokumentiert ist. Also wie die Webseite gebaut wurde. Wir haben die Webseite mithilfe von KI generiert, allerdings sind sämtliche Ideen von uns gekommen und wir haben uns mit der Thematik auseinandergesetzt.
-
-Baue zudem die Parts, bei denen es am meisten Sinn macht komplexe interaktive Elemente ein.</pre></div>
-        <p class="vg-res"><b>Ergebnis:</b> Diese Seite sowie drei Labore: Netzwerk-Labor zur Host-Erkennung (Funktionsweise), Firewall-Labor zu ACCEPT/DROP/REJECT (Portzustände) und ein Ausgabe-Leser, der eine Nmap-Ausgabe Zeile für Zeile erklärt (Interpretation).</p>
-      </div>
-      <div class="vg-panel" id="s6" role="tabpanel">
-        <p class="vg-meta"><span class="who w-wir">Wir</span><span class="stt open">offen</span></p>
-        <h3>Scans in der Testumgebung</h3>
-        <p>In einer isolierten Testumgebung mit eigenen virtuellen Maschinen führen wir die Scans selbst durch: einfacher Portscan, Diensterkennung und ein Kontrollscan nach der Härtung. Die Ausgaben tragen wir unverändert in <code>praxis.js</code> ein; sie erscheinen dann auf der Seite <a href="praxis.html">Praxis</a>.</p>
-  <p>Die KI hat hier bewusst <b>keine Resultate erfunden</b>: Alles auf der Praxis-Seite stammt aus unseren eigenen Messungen.</p>
-      </div>
-      <div class="vg-panel" id="s7" role="tabpanel">
-        <p class="vg-meta"><span class="who w-wir">Wir</span><span class="stt open">offen</span></p>
-        <h3>Präsentation</h3>
-        <p>In maximal zehn Minuten stellen wir die wichtigsten Grundlagen vor, führen einen vorbereiteten Scan in der Testumgebung vor und erklären dessen Resultate. Die Webseite dient dabei als roter Faden.</p>
-      </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="band">
-  <div class="wrap">
     <h2 id="technischer-aufbau">Technischer Aufbau</h2>
     <p class="narrow">Die Seite besteht aus reinen HTML-, CSS- und JavaScript-Dateien ohne Framework und ohne Server. Man kann <code>index.html</code> direkt im Browser öffnen. Von aussen werden nur die Schriften (Google Fonts) geladen.</p>
     <div class="files">
@@ -186,7 +116,7 @@ Baue zudem die Parts, bei denen es am meisten Sinn macht komplexe interaktive El
   </div>
 </section>
 
-<section class="band alt">
+<section class="band">
   <div class="wrap cols2">
     <div>
       <h2 id="umgang-mit-ki">Umgang mit der KI</h2>
@@ -224,6 +154,5 @@ Baue zudem die Parts, bei denen es am meisten Sinn macht komplexe interaktive El
   <div class="wrap">Lernprodukt Modul 182 · LB2 · Thema 6.4: Nmap (Network Mapper) · <a href="index.html#inhalt">Inhaltsverzeichnis</a></div>
 </footer>
 
-<script src="labs.js"></script>
 </body>
 </html>
