@@ -9,3 +9,6 @@ In diesem Repository sind Aufgaben des Moduls dokumentiert.
 - [🛡️ Monitoring mit Wazuh](Monitoring/auftrag.md) 
 - [📜 IKT Minimalstandard](IKT-Minimalstandard/auftrag.md) 
 - [⚠️ Risikoanalyse](Risikoanalyse/auftrag.md) 
+
+### 📽️ LB2
+- [📄 Projektbeschrieb](LB2/projektbeschrieb.md) 
