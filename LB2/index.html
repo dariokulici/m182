@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nmap verstehen</title>
+<meta name="claude:search" content="Interaktive Lernseite zu Nmap, dem Network Mapper: Netzwerkgrundlagen, TCP-Handshake, Portzustände open, closed und filtered, eine schrittweise Portscan-Simulation, eine Übung zur Härtung eines Servers und ein Wissensquiz. Gestaltet wie eine wissenschaftliche Tafel mit Diagrammen und Terminal-Ausgaben. Schulprojekt zu Netzwerksicherheit und Portscans.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600;7..72,700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top">
+  <a class="brand" href="index.html">Nmap verstehen</a>
+  <nav class="scroll" aria-label="Seiten">
+    <a href="index.html" aria-current="page" class="cur">Start</a>
+    <a href="grundlagen.html">Grundlagen</a>
+    <a href="funktionsweise.html">Funktionsweise</a>
+    <a href="portzustaende.html">Portzustände</a>
+    <a href="simulation.html">Simulation</a>
+    <a href="praxis.html">Praxis</a>
+    <a href="interpretation.html">Interpretation</a>
+    <a href="sicherheit.html">Sicherheit</a>
+    <a href="quiz.html">Quiz</a>
+    <a href="vorgehen.html">Vorgehen</a>
+  </nav>
+</header>
+
+<main>
+
+<section class="band hero" id="start">
+  <div class="wrap hero-grid">
+    <div class="hero-text">
+      <p class="kicker">M182 · LB2 · Thema 6.4</p>
+      <h1>Was ein Portscan über ein System verrät</h1>
+      <p class="lead">Nmap (Network Mapper) findet heraus, welche Geräte in einem Netzwerk erreichbar sind, welche Ports offen sind und welche Dienste dahinter laufen. Ein offener Port ist noch keine Sicherheitslücke – aber er zeigt, wo ein System von aussen angreifbar <em>sein könnte</em>.</p>
+      <p>Die Webseite besteht aus neun Kapiteln: von den Grundlagen über eine Schritt-für-Schritt-Simulation und unsere echten Scans in der Testumgebung bis zum Quiz – und einer Dokumentation, wie die Seite entstanden ist. Unten findest du alle Ressourcen und das Inhaltsverzeichnis.</p>
+      <div class="cta">
+        <a class="btn primary" href="simulation.html">Zur Simulation</a>
+        <a class="btn" href="#inhalt">Inhaltsverzeichnis</a>
+      </div>
+    </div>
+    <figure class="hero-fig">
+      <svg id="heroSvg" viewBox="0 0 760 390" role="img" aria-labelledby="heroCap">
+        <defs>
+          <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="var(--ink)"/></marker>
+          <marker id="ahB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="var(--blue)"/></marker>
+          <marker id="ahR" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="var(--red)"/></marker>
+          <pattern id="brick" width="20" height="12" patternUnits="userSpaceOnUse">
+            <rect width="20" height="12" fill="var(--wall)"/>
+            <path d="M0 6H20M10 0V6M0 6V12M20 6V12" stroke="var(--bg)" stroke-width="1.4"/>
+          </pattern>
+        </defs>
+        <!-- shadows -->
+        <ellipse cx="100" cy="262" rx="92" ry="9" fill="var(--shadow)"/>
+        <ellipse cx="660" cy="356" rx="88" ry="10" fill="var(--shadow)"/>
+        <!-- laptop -->
+        <rect x="30" y="140" width="140" height="96" rx="8" fill="var(--metal)"/>
+        <rect x="38" y="148" width="124" height="80" rx="3" fill="#10131a"/>
+        <text x="46" y="170" class="mono" fill="#9fd0ff" style="font-size:12px">$ nmap -sS</text>
+        <text x="46" y="188" class="mono" fill="#9fd0ff" style="font-size:12px">  192.168.56.20</text>
+        <rect x="46" y="198" width="8" height="12" fill="#9fd0ff" class="blink"/>
+        <path d="M16 238H184L196 254H4Z" fill="var(--metal-d)"/>
+        <rect x="84" y="242" width="32" height="4" rx="2" fill="var(--metal)"/>
+        <text x="100" y="290" text-anchor="middle" class="lbl">Scanner</text>
+        <text x="100" y="310" text-anchor="middle" class="lbl-s">192.168.56.10</text>
+
+        <!-- server -->
+        <rect x="570" y="40" width="180" height="310" rx="10" fill="var(--metal-d)"/>
+        <rect x="576" y="46" width="168" height="298" rx="7" fill="var(--metal)"/>
+        <rect x="576" y="46" width="10" height="298" rx="4" fill="var(--light-edge)"/>
+        <text x="750" y="28" text-anchor="end" class="lbl">Zielsystem · 192.168.56.20</text>
+        <!-- port slots -->
+        <g>
+          <rect x="594" y="72" width="146" height="50" rx="5" fill="var(--bg)" stroke="var(--blue)" stroke-width="2.5"/>
+          <text x="606" y="94" class="mono-b" fill="var(--blue)">22/tcp</text>
+          <text x="606" y="114" class="lbl-s" fill="var(--blue)">ssh · open</text>
+          <rect x="594" y="172" width="146" height="50" rx="5" fill="var(--bg)" stroke="var(--red)" stroke-width="2.5"/>
+          <text x="606" y="194" class="mono-b" fill="var(--red)">443/tcp</text>
+          <text x="606" y="214" class="lbl-s" fill="var(--red)">closed</text>
+          <rect x="594" y="272" width="146" height="50" rx="5" fill="var(--bg)" stroke="var(--mute)" stroke-width="2.5" stroke-dasharray="5 4"/>
+          <text x="606" y="294" class="mono-b" fill="var(--mute)">3306/tcp</text>
+          <text x="606" y="314" class="lbl-s" fill="var(--mute)">mysql · filtered</text>
+        </g>
+        <!-- firewall -->
+        <rect x="470" y="248" width="30" height="92" rx="2" fill="url(#brick)"/>
+        <text x="485" y="360" text-anchor="middle" class="lbl-s">Firewall</text>
+
+        <!-- row 1: open -->
+        <line x1="190" y1="80" x2="586" y2="80" stroke="var(--ink)" stroke-width="2" marker-end="url(#ah)"/>
+        <text x="200" y="72" class="mono">SYN</text>
+        <line x1="586" y1="104" x2="190" y2="104" stroke="var(--blue)" stroke-width="2" marker-end="url(#ahB)"/>
+        <text x="330" y="124" class="mono" fill="var(--blue)">SYN/ACK → «open»</text>
+        <circle r="6" cy="80" cx="190" class="pk" style="--d:390px" fill="var(--ink)"/>
+
+        <!-- row 2: closed -->
+        <line x1="190" y1="180" x2="586" y2="180" stroke="var(--ink)" stroke-width="2" marker-end="url(#ah)"/>
+        <text x="200" y="172" class="mono">SYN</text>
+        <line x1="586" y1="204" x2="190" y2="204" stroke="var(--red)" stroke-width="2" marker-end="url(#ahR)"/>
+        <text x="330" y="224" class="mono" fill="var(--red)">RST → «closed»</text>
+        <circle r="6" cy="180" cx="190" class="pk" style="--d:390px;animation-delay:.6s" fill="var(--ink)"/>
+
+        <!-- row 3: filtered -->
+        <line x1="190" y1="280" x2="464" y2="280" stroke="var(--ink)" stroke-width="2" marker-end="url(#ah)"/>
+        <text x="200" y="272" class="mono">SYN</text>
+        <text x="200" y="306" class="mono" fill="var(--mute)">keine Antwort → «filtered»</text>
+        <circle r="6" cy="280" cx="190" class="pk" style="--d:270px;animation-delay:1.2s" fill="var(--ink)"/>
+      </svg>
+      <figcaption id="heroCap">Schema eines SYN-Scans: Die Antwort des Zielsystems – oder ihr Ausbleiben – bestimmt den Portzustand.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="band alt" id="ressourcen">
+  <div class="wrap">
+    <h2>Übersicht der Ressourcen</h2>
+    <p class="lead narrow">Die Kapitel bauen aufeinander auf, lassen sich aber auch einzeln öffnen.</p>
+    <div class="res-grid">
+      <a class="res" href="grundlagen.html">
+        <span class="res-n">1</span>
+        <b>Netzwerkgrundlagen</b>
+        <span>IP-Adressen, Ports, Dienste, TCP und UDP sowie der TCP-Verbindungsaufbau.</span>
+        <em>Handshake Schritt für Schritt</em>
+      </a>
+      <a class="res" href="funktionsweise.html">
+        <span class="res-n">2</span>
+        <b>Funktionsweise von Nmap</b>
+        <span>Die vier Phasen eines Scans: Host-Erkennung, Portscan, Diensterkennung, OS-Erkennung.</span>
+        <em>Befehls-Baukasten mit Erklärung</em>
+      </a>
+      <a class="res" href="portzustaende.html">
+        <span class="res-n">3</span>
+        <b>Portzustände</b>
+        <span>Wie open, closed und filtered entstehen – beim SYN-, Connect- und UDP-Scan.</span>
+        <em>Vergleich der Scan-Techniken</em>
+      </a>
+      <a class="res" href="simulation.html">
+        <span class="res-n">4</span>
+        <b>Portscan-Simulation</b>
+        <span>Ein fiktives Zielsystem scannen und jeden Paketaustausch nachverfolgen.</span>
+        <em>Simulation mit eigener Konfiguration</em>
+      </a>
+      <a class="res" href="praxis.html">
+        <span class="res-n">5</span>
+        <b>Praxis: echte Scans</b>
+        <span>Aufbau der Testumgebung und die Ausgaben unserer tatsächlich durchgeführten Scans.</span>
+        <em>Dokumentation der Versuche</em>
+      </a>
+      <a class="res" href="interpretation.html">
+        <span class="res-n">6</span>
+        <b>Interpretation und Grenzen</b>
+        <span>Was ein Scan zuverlässig zeigt, wo er täuschen kann und warum -sV den Unterschied macht.</span>
+        <em>Vergleich zweier Ausgaben</em>
+      </a>
+      <a class="res" href="sicherheit.html">
+        <span class="res-n">7</span>
+        <b>Systemsicherheit</b>
+        <span>Angriffsfläche verkleinern: Dienste abschalten, Firewall, Zugriff einschränken.</span>
+        <em>Übung: Server absichern</em>
+      </a>
+      <a class="res" href="quiz.html">
+        <span class="res-n">8</span>
+        <b>Wissensquiz</b>
+        <span>Neun Fragen zu Ports, Scans und Schutzmassnahmen mit Erklärungen.</span>
+        <em>Quiz mit Auswertung</em>
+      </a>
+      <a class="res" href="vorgehen.html">
+        <span class="res-n">9</span>
+        <b>Vorgehen</b>
+        <span>Wie die Webseite entstanden ist: unsere Ideen, die Umsetzung mit KI und unsere Arbeitsschritte.</span>
+        <em>Zeitstrahl mit unseren Aufträgen</em>
+      </a>
+    </div>
+    <h3 class="sub">Weitere Materialien</h3>
+    <ul class="more">
+      <li><a href="projektbeschrieb.md">Projektbeschreibung</a><span>Thema, Vorgehen, Schwerpunkte und Abgrenzung des Projekts</span></li>
+      <li><a href="praxis.js">praxis.js</a><span>Datei mit den Resultaten unserer echten Scans – wird auf der Seite «Praxis» angezeigt</span></li>
+      <li><a href="https://nmap.org/book/man.html">Nmap Reference Guide</a><span>Offizielle Dokumentation aller Optionen</span></li>
+      <li><a href="https://nmap.org/download.html">Nmap herunterladen</a><span>Für Linux, Windows und macOS; in Kali Linux bereits enthalten</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="band" id="inhalt">
+  <div class="wrap">
+    <h2>Inhaltsverzeichnis</h2>
+    <ol class="toc">
+      <li><a href="grundlagen.html">Netzwerkgrundlagen</a><ol><li><a href="grundlagen.html#portbereiche">Portbereiche</a></li><li><a href="grundlagen.html#typische-dienste-und-ihre-ports">Typische Dienste und ihre Ports</a></li><li><a href="grundlagen.html#tcp-und-udp">TCP und UDP</a></li><li><a href="grundlagen.html#der-tcp-verbindungsaufbau">Der TCP-Verbindungsaufbau</a></li></ol></li>
+      <li><a href="funktionsweise.html">Funktionsweise von Nmap</a><ol><li><a href="funktionsweise.html#befehl-zusammenstellen">Befehl zusammenstellen</a></li><li><a href="funktionsweise.html#netzwerk-labor-host-erkennung">Netzwerk-Labor: Host-Erkennung ausprobieren</a></li></ol></li>
+      <li><a href="portzustaende.html">Portzustände</a><ol><li><a href="portzustaende.html#firewall-labor">Firewall-Labor: Wie Regeln das Ergebnis verändern</a></li></ol></li>
+      <li><a href="simulation.html">Portscan-Simulation</a><ol><li><a href="simulation.html#paketverlauf-des-aktuellen-schritts">Paketverlauf des aktuellen Schritts</a></li><li><a href="simulation.html#konfiguration-des-zielsystems">Konfiguration des Zielsystems</a></li></ol></li>
+      <li><a href="praxis.html">Praxis: echte Scans</a></li>
+      <li><a href="interpretation.html">Interpretation und Grenzen</a><ol><li><a href="interpretation.html#was-ein-scan-zuverlaessig-zeigt">Was ein Scan zuverlässig zeigt</a></li><li><a href="interpretation.html#wo-seine-grenzen-liegen">Wo seine Grenzen liegen</a></li><li><a href="interpretation.html#eine-nmap-ausgabe-zeile-fuer-zeile-lesen">Eine Nmap-Ausgabe Zeile für Zeile lesen</a></li><li><a href="interpretation.html#einfacher-scan-oder-diensterkennung">Einfacher Scan oder Diensterkennung?</a></li></ol></li>
+      <li><a href="sicherheit.html">Systemsicherheit</a><ol><li><a href="sicherheit.html#uebung-haerte-den-schul-webserver">Übung: Härte den Schul-Webserver</a></li></ol></li>
+      <li><a href="quiz.html">Wissensquiz</a></li>
+      <li><a href="vorgehen.html">Vorgehen</a><ol><li><a href="vorgehen.html#arbeitsschritte">Arbeitsschritte</a></li><li><a href="vorgehen.html#technischer-aufbau">Technischer Aufbau</a></li><li><a href="vorgehen.html#umgang-mit-ki">Umgang mit der KI</a></li><li><a href="vorgehen.html#reflexion">Reflexion</a></li></ol></li>
+    </ol>
+  </div>
+</section>
+
+<section class="band legal">
+  <div class="wrap cols2">
+    <div>
+      <h2>Nur scannen, was einem gehört</h2>
+      <p>Ein Portscan auf fremde Systeme ohne Erlaubnis kann gegen Nutzungsbedingungen von Providern und Netzwerken verstossen, wird oft als Angriffsvorbereitung gewertet und kann rechtliche Folgen haben. Wir scannen deshalb nur eigene virtuelle Maschinen in einem isolierten Netz.</p>
+      <p>Wer im Internet üben will, kann <code>scanme.nmap.org</code> verwenden: Das Nmap-Projekt erlaubt dort ausdrücklich einfache Scans.</p>
+    </div>
+    <div>
+      <h2>Nicht Teil dieses Projekts</h2>
+      <ul>
+        <li>Ausnutzen von Sicherheitslücken (Exploits)</li>
+        <li>Angriffe auf fremde Systeme</li>
+        <li>vollständige Penetrationstest-Methodik</li>
+      </ul>
+      <h3 class="sub small">Quellen</h3>
+      <ul class="src">
+        <li><a href="https://nmap.org/book/man.html">Nmap Reference Guide (nmap.org)</a></li>
+        <li><a href="https://nmap.org/book/man-port-scanning-basics.html">Port Scanning Basics – die sechs Portzustände</a></li>
+        <li><a href="https://www.rfc-editor.org/rfc/rfc9293">RFC 9293 – Transmission Control Protocol</a></li>
+        <li><a href="https://www.rfc-editor.org/rfc/rfc768">RFC 768 – User Datagram Protocol</a></li>
+        <li><a href="https://www.iana.org/assignments/service-names-port-numbers/">IANA Service Name and Port Number Registry</a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="band foot">
+  <div class="wrap">Lernprodukt Modul 182 · LB2 · Thema 6.4: Nmap (Network Mapper) · <a href="index.html#inhalt">Inhaltsverzeichnis</a></div>
+</footer>
+</body>
+</html>

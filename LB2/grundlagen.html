@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Netzwerkgrundlagen · Nmap verstehen</title>
+<meta name="claude:search" content="Netzwerkgrundlagen – Teil der Lernseite Nmap verstehen (Modul 182). IP-Adressen, Ports, Dienste, TCP und UDP sowie der TCP-Verbindungsaufbau. Interaktiv: Handshake Schritt für Schritt.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600;7..72,700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top">
+  <a class="brand" href="index.html">Nmap verstehen</a>
+  <nav class="scroll" aria-label="Seiten">
+    <a href="index.html">Start</a>
+    <a href="grundlagen.html" aria-current="page" class="cur">Grundlagen</a>
+    <a href="funktionsweise.html">Funktionsweise</a>
+    <a href="portzustaende.html">Portzustände</a>
+    <a href="simulation.html">Simulation</a>
+    <a href="praxis.html">Praxis</a>
+    <a href="interpretation.html">Interpretation</a>
+    <a href="sicherheit.html">Sicherheit</a>
+    <a href="quiz.html">Quiz</a>
+    <a href="vorgehen.html">Vorgehen</a>
+  </nav>
+</header>
+
+<main>
+<section class="band" id="grundlagen">
+  <div class="wrap">
+    <p class="crumb"><a href="index.html">Start</a> › 1. Netzwerkgrundlagen</p>
+
+    <h1>Grundlagen: Adressen, Ports und Dienste</h1>
+    <p class="lead narrow">Um Nmap zu verstehen, braucht es vier Begriffe. Eine <strong>IP-Adresse</strong> sagt, welches Gerät gemeint ist. Ein <strong>Port</strong> sagt, welches Programm auf diesem Gerät gemeint ist. <strong>TCP</strong> und <strong>UDP</strong> regeln, wie die Daten transportiert werden. Ein <strong>Dienst</strong> ist das Programm, das auf einem Port auf Anfragen wartet.</p>
+
+    <div class="cols3">
+      <article class="card">
+        <h3>IP-Adresse</h3>
+        <p>Eindeutige Adresse eines Geräts im Netzwerk, z. B. <code>192.168.56.20</code> (IPv4) oder <code>fe80::1</code> (IPv6). Private Bereiche wie <code>10.0.0.0/8</code>, <code>172.16.0.0/12</code> und <code>192.168.0.0/16</code> sind nur im lokalen Netz erreichbar.</p>
+        <p class="analogy">Vergleich: die Hausadresse eines Wohnblocks.</p>
+      </article>
+      <article class="card">
+        <h3>Port</h3>
+        <p>Nummer von 0 bis 65 535, die ein Programm auf dem Gerät adressiert. Ein Server kann so gleichzeitig Webseiten (Port 443) und Fernzugriff (Port 22) anbieten.</p>
+        <p class="analogy">Vergleich: die Wohnungsnummer im Wohnblock.</p>
+      </article>
+      <article class="card">
+        <h3>Dienst</h3>
+        <p>Ein Programm, das auf einem Port «lauscht» (listen) und Anfragen beantwortet – etwa ein Webserver wie Apache oder ein SSH-Server. Nur wo ein Dienst lauscht, ist ein Port offen.</p>
+        <p class="analogy">Vergleich: jemand, der in der Wohnung die Tür öffnet.</p>
+      </article>
+    </div>
+
+    <h3 class="sub" id="portbereiche">Portbereiche</h3>
+    <div class="range" aria-label="Aufteilung der 65 536 Ports">
+      <div class="seg s1" style="flex-grow:3"><b>0 – 1023</b><span>Well-known Ports: Standarddienste wie HTTP, SSH, DNS</span></div>
+      <div class="seg s2" style="flex-grow:5"><b>1024 – 49 151</b><span>Registered Ports: bei der IANA registrierte Anwendungen, z. B. MySQL 3306</span></div>
+      <div class="seg s3" style="flex-grow:4"><b>49 152 – 65 535</b><span>Dynamische Ports: vom Betriebssystem kurzzeitig für ausgehende Verbindungen vergeben</span></div>
+    </div>
+    <p class="note">Die Breite der Balken ist zur Lesbarkeit nicht massstabsgetreu.</p>
+
+    <h3 class="sub" id="typische-dienste-und-ihre-ports">Typische Dienste und ihre Ports</h3>
+    <div class="scroll">
+      <table class="stack" id="svcTable">
+        <thead><tr><th>Port</th><th>Protokoll</th><th>Dienst</th><th>Zweck</th><th>Verschlüsselt?</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+
+    <div class="split">
+      <div>
+        <h3 class="sub" id="tcp-und-udp">TCP und UDP</h3>
+        <div class="vs">
+          <div>
+            <h4>TCP – Transmission Control Protocol</h4>
+            <ul>
+              <li>verbindungsorientiert: zuerst Verbindungsaufbau (Handshake)</li>
+              <li>garantiert Reihenfolge und Zustellung, verlorene Pakete werden neu gesendet</li>
+              <li>z. B. HTTP/HTTPS, SSH, FTP, SMTP</li>
+            </ul>
+          </div>
+          <div>
+            <h4>UDP – User Datagram Protocol</h4>
+            <ul>
+              <li>verbindungslos: Pakete werden einfach verschickt</li>
+              <li>keine Bestätigung, dafür schnell und schlank</li>
+              <li>z. B. DNS (53), DHCP (67/68), NTP (123), SNMP (161)</li>
+            </ul>
+          </div>
+        </div>
+        <p>Für Nmap ist der Unterschied entscheidend: Bei TCP antwortet das Ziel fast immer irgendwie – bei UDP oft gar nicht. UDP-Scans sind deshalb langsamer und weniger eindeutig.</p>
+      </div>
+
+      <div class="hs">
+        <h3 class="sub" id="der-tcp-verbindungsaufbau">Der TCP-Verbindungsaufbau</h3>
+        <div class="seg-ctl" role="group" aria-label="Variante">
+          <button type="button" id="hsOpen" class="on" aria-pressed="true">Port offen</button>
+          <button type="button" id="hsClosed" aria-pressed="false">Port geschlossen</button>
+        </div>
+        <svg id="hsSvg" viewBox="0 0 420 270" role="img" aria-label="Sequenzdiagramm des TCP-Handshakes"></svg>
+        <p id="hsText" class="hs-text" aria-live="polite"></p>
+        <div class="row">
+          <button type="button" class="btn" id="hsPrev">Zurück</button>
+          <button type="button" class="btn primary" id="hsNext">Nächster Schritt</button>
+          <span class="count" id="hsCount"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<nav class="band pager" aria-label="Weiterblättern">
+  <div class="wrap pager-in">
+    <a class="pg prev" href="index.html"><small>Zurück</small>Startseite</a>
+    <a class="pg mid" href="index.html#inhalt">Inhaltsverzeichnis</a>
+    <a class="pg next" href="funktionsweise.html"><small>Weiter</small>Funktionsweise von Nmap</a>
+  </div>
+</nav>
+
+<footer class="band foot">
+  <div class="wrap">Lernprodukt Modul 182 · LB2 · Thema 6.4: Nmap (Network Mapper) · <a href="index.html#inhalt">Inhaltsverzeichnis</a></div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

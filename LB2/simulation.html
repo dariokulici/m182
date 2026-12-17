@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portscan-Simulation · Nmap verstehen</title>
+<meta name="claude:search" content="Portscan-Simulation – Teil der Lernseite Nmap verstehen (Modul 182). Ein fiktives Zielsystem scannen und jeden Paketaustausch nachverfolgen. Interaktiv: Simulation mit eigener Konfiguration.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600;7..72,700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top">
+  <a class="brand" href="index.html">Nmap verstehen</a>
+  <nav class="scroll" aria-label="Seiten">
+    <a href="index.html">Start</a>
+    <a href="grundlagen.html">Grundlagen</a>
+    <a href="funktionsweise.html">Funktionsweise</a>
+    <a href="portzustaende.html">Portzustände</a>
+    <a href="simulation.html" aria-current="page" class="cur">Simulation</a>
+    <a href="praxis.html">Praxis</a>
+    <a href="interpretation.html">Interpretation</a>
+    <a href="sicherheit.html">Sicherheit</a>
+    <a href="quiz.html">Quiz</a>
+    <a href="vorgehen.html">Vorgehen</a>
+  </nav>
+</header>
+
+<main>
+<section class="band sim-band" id="simulation">
+  <div class="wrap">
+    <p class="crumb"><a href="index.html">Start</a> › 4. Portscan-Simulation</p>
+
+    <div class="sim-head">
+      <h1>Portscan-Simulation, Schritt für Schritt</h1>
+      <p class="badge b-sim">Simulation – es werden keine echten Pakete verschickt</p>
+    </div>
+    <p class="lead narrow">Das Zielsystem <code>lab-web (192.168.56.20)</code> existiert nur in dieser Seite. Verändere in der Konfiguration – Dienst an/aus, Firewall-Regel an/aus – und beobachte, wie sich das Scan-Ergebnis ändert. Die echten Scans aus unserer Testumgebung findest du auf der Seite <a href="praxis.html">Praxis</a>.</p>
+
+    <div class="sim">
+      <div class="sim-main">
+        <div class="sim-ctl">
+          <div class="field inline">
+            <label for="simType">Scan-Technik</label>
+            <select id="simType">
+              <option value="sS">-sS · SYN-Scan</option>
+              <option value="sT">-sT · Connect-Scan</option>
+              <option value="sV">-sV · SYN-Scan + Diensterkennung</option>
+            </select>
+          </div>
+          <div class="row">
+            <button type="button" class="btn primary" id="simStep">Nächster Schritt</button>
+            <button type="button" class="btn" id="simAuto">Automatisch</button>
+            <button type="button" class="btn" id="simAll">Alles scannen</button>
+            <button type="button" class="btn ghost" id="simReset">Zurücksetzen</button>
+          </div>
+        </div>
+        <div class="progress" aria-hidden="true"><i id="simBar"></i></div>
+        <p class="count" id="simCount" aria-live="polite"></p>
+
+        <div class="ports" id="simPorts"></div>
+
+        <div class="packets">
+          <h3 class="sub small" id="paketverlauf-des-aktuellen-schritts">Paketverlauf des aktuellen Schritts</h3>
+          <ol id="simPk" class="pk-list" aria-live="polite"></ol>
+          <p id="simWhy" class="why"></p>
+        </div>
+
+        <div class="term">
+          <div class="term-bar"><span>Simulierte Nmap-Ausgabe</span><button type="button" class="copy" id="simCopy">Kopieren</button></div>
+          <pre id="simOut" class="mono"></pre>
+        </div>
+      </div>
+
+      <aside class="sim-cfg">
+        <h3 class="sub small" id="konfiguration-des-zielsystems">Konfiguration des Zielsystems</h3>
+        <p class="note">Änderungen setzen den Scan zurück.</p>
+        <div class="scroll">
+          <table class="cfg">
+            <thead><tr><th>Port</th><th>Dienst läuft</th><th>Firewall blockt</th></tr></thead>
+            <tbody id="simCfg"></tbody>
+          </table>
+        </div>
+        <button type="button" class="btn ghost small" id="simDefaults">Standard wiederherstellen</button>
+      </aside>
+    </div>
+  </div>
+</section>
+</main>
+
+<nav class="band pager" aria-label="Weiterblättern">
+  <div class="wrap pager-in">
+    <a class="pg prev" href="portzustaende.html"><small>Zurück</small>Portzustände</a>
+    <a class="pg mid" href="index.html#inhalt">Inhaltsverzeichnis</a>
+    <a class="pg next" href="praxis.html"><small>Weiter</small>Praxis: echte Scans</a>
+  </div>
+</nav>
+
+<footer class="band foot">
+  <div class="wrap">Lernprodukt Modul 182 · LB2 · Thema 6.4: Nmap (Network Mapper) · <a href="index.html#inhalt">Inhaltsverzeichnis</a></div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

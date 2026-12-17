@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Funktionsweise von Nmap · Nmap verstehen</title>
+<meta name="claude:search" content="Funktionsweise von Nmap – Teil der Lernseite Nmap verstehen (Modul 182). Die vier Phasen eines Scans: Host-Erkennung, Portscan, Diensterkennung, OS-Erkennung. Interaktiv: Befehls-Baukasten mit Erklärung.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600;7..72,700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top">
+  <a class="brand" href="index.html">Nmap verstehen</a>
+  <nav class="scroll" aria-label="Seiten">
+    <a href="index.html">Start</a>
+    <a href="grundlagen.html">Grundlagen</a>
+    <a href="funktionsweise.html" aria-current="page" class="cur">Funktionsweise</a>
+    <a href="portzustaende.html">Portzustände</a>
+    <a href="simulation.html">Simulation</a>
+    <a href="praxis.html">Praxis</a>
+    <a href="interpretation.html">Interpretation</a>
+    <a href="sicherheit.html">Sicherheit</a>
+    <a href="quiz.html">Quiz</a>
+    <a href="vorgehen.html">Vorgehen</a>
+  </nav>
+</header>
+
+<main>
+<section class="band alt" id="funktion">
+  <div class="wrap">
+    <p class="crumb"><a href="index.html">Start</a> › 2. Funktionsweise von Nmap</p>
+
+    <h1>So geht Nmap vor: von «Wer ist da?» zu «Was läuft dort?»</h1>
+    <p class="lead narrow">Ein Scan läuft in Phasen ab. Jede Phase liefert mehr Information, braucht aber auch mehr Zeit und mehr Pakete – und fällt dem Zielsystem eher auf.</p>
+
+    <ol class="phases">
+      <li><b>Host-Erkennung</b><span>Ist das Gerät überhaupt online? Im lokalen Netz per ARP-Anfrage, sonst z. B. per ICMP-Echo (Ping) oder TCP-Pakete an Port 80/443.</span><code>nmap -sn 192.168.56.0/24</code></li>
+      <li><b>Portscan</b><span>Welche Ports sind open, closed oder filtered? Standardmässig die 1000 häufigsten TCP-Ports.</span><code>nmap 192.168.56.20</code></li>
+      <li><b>Diensterkennung</b><span>Nmap verbindet sich mit offenen Ports, liest Banner und schickt Testanfragen, um Programm und Version zu bestimmen.</span><code>nmap -sV 192.168.56.20</code></li>
+      <li><b>OS-Erkennung</b><span>Aus Details der Antworten (z. B. TTL, TCP-Optionen) schätzt Nmap das Betriebssystem. Braucht Root-Rechte.</span><code>nmap -O 192.168.56.20</code></li>
+    </ol>
+
+    <div class="split builder">
+      <div>
+        <h3 class="sub" id="befehl-zusammenstellen">Befehl zusammenstellen</h3>
+        <p>Wähle Optionen – der Befehl und seine Bedeutung werden live erklärt.</p>
+        <div class="field">
+          <label for="bTarget">Ziel</label>
+          <input id="bTarget" type="text" value="192.168.56.20" spellcheck="false" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="bType">Scan-Technik</label>
+          <select id="bType">
+            <option value="">Standard (SYN-Scan mit Root, sonst Connect-Scan)</option>
+            <option value="-sS">-sS · SYN-Scan («halboffen»)</option>
+            <option value="-sT">-sT · TCP-Connect-Scan</option>
+            <option value="-sU">-sU · UDP-Scan</option>
+            <option value="-sn">-sn · nur Host-Erkennung, kein Portscan</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="bPorts">Ports</label>
+          <select id="bPorts">
+            <option value="">Standard: Top 1000</option>
+            <option value="-F">-F · nur die Top 100 (schnell)</option>
+            <option value="-p 22,80,443">-p 22,80,443 · bestimmte Ports</option>
+            <option value="-p-">-p- · alle 65 535 Ports</option>
+          </select>
+        </div>
+        <fieldset class="checks">
+          <legend>Zusätze</legend>
+          <label><input type="checkbox" id="bSV" value="-sV"> -sV · Dienst und Version erkennen</label>
+          <label><input type="checkbox" id="bO" value="-O"> -O · Betriebssystem schätzen</label>
+          <label><input type="checkbox" id="bPn" value="-Pn"> -Pn · Host-Erkennung überspringen</label>
+          <label><input type="checkbox" id="bReason" value="--reason"> --reason · Grund für jeden Zustand anzeigen</label>
+          <label><input type="checkbox" id="bOut" value="-oN scan.txt"> -oN scan.txt · Ergebnis in Datei speichern</label>
+        </fieldset>
+      </div>
+      <div class="cmd-side">
+        <div class="term">
+          <div class="term-bar"><span>Terminal</span><button type="button" class="copy" id="bCopy">Kopieren</button></div>
+          <pre id="bCmd" class="mono"></pre>
+        </div>
+        <ul id="bExplain" class="explain"></ul>
+        <p class="warn" id="bWarn" hidden></p>
+      </div>
+    </div>
+
+    <div class="lab-box" id="netzlabor">
+      <div class="lab-head">
+        <h3 class="sub" id="netzwerk-labor-host-erkennung">Netzwerk-Labor: Host-Erkennung ausprobieren</h3>
+        <p class="badge b-sim">Simulation</p>
+      </div>
+      <p class="narrow">Ein fiktives Netz <code>192.168.56.0/26</code> mit 64 Adressen und sechs Geräten. Starte die Host-Erkennung, vergleiche das Ergebnis im lokalen Netz mit dem aus einem anderen Netz und klicke danach auf ein Gerät, um seine Ports zu scannen.</p>
+      <div class="nl-ctl">
+        <div class="seg-ctl" role="group" aria-label="Standort des Scanners">
+          <button type="button" id="nlLan" class="on" aria-pressed="true">Im selben LAN</button>
+          <button type="button" id="nlWan" aria-pressed="false">Aus anderem Netz</button>
+        </div>
+        <label class="chk"><input type="checkbox" id="nlPn"> <span><code>-Pn</code> Host-Erkennung überspringen</span></label>
+        <button type="button" class="btn primary" id="nlRun">Host-Erkennung starten</button>
+      </div>
+      <div class="nl-grid">
+        <div>
+          <div class="addr" id="nlAddr"></div>
+          <p class="count" id="nlCount" aria-live="polite"></p>
+          <p class="legend"><i class="lg up"></i>gefunden <i class="lg missed"></i>Gerät vorhanden, aber nicht gefunden <i class="lg sel"></i>ausgewählt</p>
+        </div>
+        <div class="nl-side">
+          <div class="term"><div class="term-bar"><span>Simulierte Ausgabe</span></div><pre id="nlOut" class="mono"></pre></div>
+          <p class="why" id="nlWhy" aria-live="polite"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<nav class="band pager" aria-label="Weiterblättern">
+  <div class="wrap pager-in">
+    <a class="pg prev" href="grundlagen.html"><small>Zurück</small>Netzwerkgrundlagen</a>
+    <a class="pg mid" href="index.html#inhalt">Inhaltsverzeichnis</a>
+    <a class="pg next" href="portzustaende.html"><small>Weiter</small>Portzustände</a>
+  </div>
+</nav>
+
+<footer class="band foot">
+  <div class="wrap">Lernprodukt Modul 182 · LB2 · Thema 6.4: Nmap (Network Mapper) · <a href="index.html#inhalt">Inhaltsverzeichnis</a></div>
+</footer>
+
+<script src="script.js"></script>
+<script src="labs.js"></script>
+</body>
+</html>

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Systemsicherheit · Nmap verstehen</title>
+<meta name="claude:search" content="Systemsicherheit – Teil der Lernseite Nmap verstehen (Modul 182). Angriffsfläche verkleinern: Dienste abschalten, Firewall, Zugriff einschränken. Interaktiv: Übung: Server absichern.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600;7..72,700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top">
+  <a class="brand" href="index.html">Nmap verstehen</a>
+  <nav class="scroll" aria-label="Seiten">
+    <a href="index.html">Start</a>
+    <a href="grundlagen.html">Grundlagen</a>
+    <a href="funktionsweise.html">Funktionsweise</a>
+    <a href="portzustaende.html">Portzustände</a>
+    <a href="simulation.html">Simulation</a>
+    <a href="praxis.html">Praxis</a>
+    <a href="interpretation.html">Interpretation</a>
+    <a href="sicherheit.html" aria-current="page" class="cur">Sicherheit</a>
+    <a href="quiz.html">Quiz</a>
+    <a href="vorgehen.html">Vorgehen</a>
+  </nav>
+</header>
+
+<main>
+<section class="band" id="sicherheit">
+  <div class="wrap">
+    <p class="crumb"><a href="index.html">Start</a> › 7. Systemsicherheit</p>
+
+    <h1>Weniger offene Ports, weniger Angriffsfläche</h1>
+    <p class="lead narrow">Jeder erreichbare Dienst kann Fehler enthalten, schwache Passwörter haben oder falsch konfiguriert sein. Was nicht erreichbar ist, kann über das Netzwerk auch nicht angegriffen werden. Darum gilt: <strong>nur anbieten, was gebraucht wird – und nur dort, wo es gebraucht wird.</strong></p>
+
+    <ol class="measures">
+      <li><b>Nicht benötigte Dienste deaktivieren</b><span>Dienst stoppen und Autostart abschalten, z. B. <code>systemctl disable --now telnet.socket</code>. Am wirksamsten: der Port ist danach «closed».</span></li>
+      <li><b>Firewall: Standard verweigern</b><span>Eingehend alles blockieren und nur gezielt erlauben, z. B. mit <code>ufw default deny incoming</code> und <code>ufw allow 443/tcp</code>.</span></li>
+      <li><b>Zugriff einschränken</b><span>Verwaltungsdienste nur aus dem Admin-Netz erlauben oder an <code>127.0.0.1</code> binden, wenn nur lokale Programme sie brauchen.</span></li>
+      <li><b>Unsichere Protokolle ersetzen</b><span>Telnet → SSH, FTP → SFTP, HTTP → HTTPS. Klartext-Protokolle verraten Passwörter im Netz.</span></li>
+      <li><b>Aktualisieren und regelmässig prüfen</b><span>Updates einspielen und den Scan wiederholen. Neue offene Ports fallen im Vergleich sofort auf.</span></li>
+    </ol>
+
+    <div class="harden">
+      <div class="harden-head">
+        <h3 class="sub" id="uebung-haerte-den-schul-webserver">Übung: Härte den Schul-Webserver</h3>
+        <p><b>Auftrag:</b> Der Server soll nur die Schulwebseite ausliefern. Die Informatikabteilung verwaltet ihn per SSH aus dem Admin-Netz. Die Webseite nutzt eine Datenbank auf demselben Server. Entscheide für jeden offenen Port.</p>
+        <p class="note">Fiktives Übungsbeispiel.</p>
+      </div>
+      <div class="harden-grid">
+        <div id="hdList" class="hd-list"></div>
+        <div class="hd-side">
+          <div class="meter">
+            <div class="meter-top"><span>Aus dem Internet erreichbar</span><b id="hdNum">7</b></div>
+            <div class="meter-bar"><i id="hdBar"></i></div>
+            <p class="note" id="hdNote">Zu Beginn: 7 offene Dienste</p>
+          </div>
+          <div class="row">
+            <button type="button" class="btn primary" id="hdCheck">Auswerten</button>
+            <button type="button" class="btn ghost" id="hdReset">Neu beginnen</button>
+          </div>
+          <p id="hdScore" class="score" aria-live="polite"></p>
+          <div class="term" id="hdAfterWrap" hidden>
+            <div class="term-bar"><span>Erwarteter Kontrollscan aus dem Internet</span></div>
+            <pre id="hdAfter" class="mono"></pre>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<nav class="band pager" aria-label="Weiterblättern">
+  <div class="wrap pager-in">
+    <a class="pg prev" href="interpretation.html"><small>Zurück</small>Interpretation und Grenzen</a>
+    <a class="pg mid" href="index.html#inhalt">Inhaltsverzeichnis</a>
+    <a class="pg next" href="quiz.html"><small>Weiter</small>Wissensquiz</a>
+  </div>
+</nav>
+
+<footer class="band foot">
+  <div class="wrap">Lernprodukt Modul 182 · LB2 · Thema 6.4: Nmap (Network Mapper) · <a href="index.html#inhalt">Inhaltsverzeichnis</a></div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

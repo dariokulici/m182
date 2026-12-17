@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Praxis: echte Scans · Nmap verstehen</title>
+<meta name="claude:search" content="Praxis: echte Scans – Teil der Lernseite Nmap verstehen (Modul 182). Aufbau der Testumgebung und die Ausgaben unserer tatsächlich durchgeführten Scans. Interaktiv: Dokumentation der Versuche.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600;7..72,700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top">
+  <a class="brand" href="index.html">Nmap verstehen</a>
+  <nav class="scroll" aria-label="Seiten">
+    <a href="index.html">Start</a>
+    <a href="grundlagen.html">Grundlagen</a>
+    <a href="funktionsweise.html">Funktionsweise</a>
+    <a href="portzustaende.html">Portzustände</a>
+    <a href="simulation.html">Simulation</a>
+    <a href="praxis.html" aria-current="page" class="cur">Praxis</a>
+    <a href="interpretation.html">Interpretation</a>
+    <a href="sicherheit.html">Sicherheit</a>
+    <a href="quiz.html">Quiz</a>
+    <a href="vorgehen.html">Vorgehen</a>
+  </nav>
+</header>
+
+<main>
+<section class="band" id="praxis">
+  <div class="wrap">
+    <p class="crumb"><a href="index.html">Start</a> › 5. Praxis: echte Scans</p>
+
+    <div class="sim-head">
+      <h1>Praxis: unsere Scans in der Testumgebung</h1>
+      <p class="badge real">Echte Scans – nur auf eigenen Systemen</p>
+    </div>
+    <p class="lead narrow">Hier dokumentieren wir die tatsächlich durchgeführten Scans: einen einfachen Portscan, eine Diensterkennung und einen Kontrollscan nach der Härtung. Gescannt wird ausschliesslich in einem isolierten Netz mit eigenen virtuellen Maschinen.</p>
+
+    <div class="lab">
+      <svg viewBox="0 0 640 200" role="img" aria-label="Aufbau der Testumgebung: Scanner-VM und Ziel-VM in einem isolierten Netzwerk">
+        <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" fill="var(--ink)"/></marker></defs>
+        <rect x="10" y="20" width="620" height="160" rx="14" fill="none" stroke="var(--blue)" stroke-width="2" stroke-dasharray="7 6"/>
+        <text x="28" y="46" class="lbl-s" fill="var(--blue)">Isoliertes Netzwerk (Host-only / internes Netz) – kein Zugang zu fremden Systemen</text>
+        <rect x="50" y="70" width="170" height="80" rx="8" fill="var(--metal)"/>
+        <text x="135" y="104" text-anchor="middle" class="lbl">Scanner-VM</text>
+        <text x="135" y="126" text-anchor="middle" class="lbl-s" id="labScan">mit Nmap</text>
+        <rect x="420" y="70" width="170" height="80" rx="8" fill="var(--metal)"/>
+        <text x="505" y="104" text-anchor="middle" class="lbl">Ziel-VM</text>
+        <text x="505" y="126" text-anchor="middle" class="lbl-s" id="labTarget">mit Testdiensten</text>
+        <line x1="226" y1="110" x2="412" y2="110" stroke="var(--ink)" stroke-width="2" marker-end="url(#ah)"/>
+        <text x="319" y="100" text-anchor="middle" class="mono">nmap</text>
+      </svg>
+      <dl class="env" id="prEnv"></dl>
+    </div>
+
+    <div id="prScans" class="pr-scans"></div>
+    <p class="note" id="prHint"></p>
+  </div>
+</section>
+</main>
+
+<nav class="band pager" aria-label="Weiterblättern">
+  <div class="wrap pager-in">
+    <a class="pg prev" href="simulation.html"><small>Zurück</small>Portscan-Simulation</a>
+    <a class="pg mid" href="index.html#inhalt">Inhaltsverzeichnis</a>
+    <a class="pg next" href="interpretation.html"><small>Weiter</small>Interpretation und Grenzen</a>
+  </div>
+</nav>
+
+<footer class="band foot">
+  <div class="wrap">Lernprodukt Modul 182 · LB2 · Thema 6.4: Nmap (Network Mapper) · <a href="index.html#inhalt">Inhaltsverzeichnis</a></div>
+</footer>
+
+<script src="praxis.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

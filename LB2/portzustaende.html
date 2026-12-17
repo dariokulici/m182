@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portzustände · Nmap verstehen</title>
+<meta name="claude:search" content="Portzustände – Teil der Lernseite Nmap verstehen (Modul 182). Wie open, closed und filtered entstehen – beim SYN-, Connect- und UDP-Scan. Interaktiv: Vergleich der Scan-Techniken.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600;7..72,700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top">
+  <a class="brand" href="index.html">Nmap verstehen</a>
+  <nav class="scroll" aria-label="Seiten">
+    <a href="index.html">Start</a>
+    <a href="grundlagen.html">Grundlagen</a>
+    <a href="funktionsweise.html">Funktionsweise</a>
+    <a href="portzustaende.html" aria-current="page" class="cur">Portzustände</a>
+    <a href="simulation.html">Simulation</a>
+    <a href="praxis.html">Praxis</a>
+    <a href="interpretation.html">Interpretation</a>
+    <a href="sicherheit.html">Sicherheit</a>
+    <a href="quiz.html">Quiz</a>
+    <a href="vorgehen.html">Vorgehen</a>
+  </nav>
+</header>
+
+<main>
+<section class="band" id="zustaende">
+  <div class="wrap">
+    <p class="crumb"><a href="index.html">Start</a> › 3. Portzustände</p>
+
+    <h1>Die Antwort entscheidet: open, closed oder filtered</h1>
+    <p class="lead narrow">Nmap «sieht» keine Programme. Es schickt Pakete und schliesst aus der Reaktion auf den Zustand. Welche Reaktion was bedeutet, hängt von der Scan-Technik ab.</p>
+
+    <div class="seg-ctl" role="tablist" aria-label="Scan-Technik" id="stTabs">
+      <button type="button" role="tab" data-t="sS" aria-selected="true" class="on">SYN-Scan (-sS)</button>
+      <button type="button" role="tab" data-t="sT" aria-selected="false">Connect-Scan (-sT)</button>
+      <button type="button" role="tab" data-t="sU" aria-selected="false">UDP-Scan (-sU)</button>
+    </div>
+    <p id="stIntro" class="st-intro"></p>
+    <div class="states" id="stGrid"></div>
+
+    <div class="lab-box" id="fwlabor">
+      <div class="lab-head">
+        <h3 class="sub" id="firewall-labor">Firewall-Labor: Wie Regeln das Ergebnis verändern</h3>
+        <p class="badge b-sim">Simulation</p>
+      </div>
+      <p class="narrow">Eine Firewall kann Pakete durchlassen (ACCEPT), stillschweigend verwerfen (DROP) oder mit einer Fehlermeldung ablehnen (REJECT). Was Nmap daraus macht, hängt von der Regel ab – manchmal meldet es sogar einen falschen Zustand.</p>
+      <div class="fl-ctl">
+        <div class="field">
+          <label for="flProto">Scan</label>
+          <select id="flProto"><option value="tcp">TCP-Port 22 (SSH) · SYN-Scan</option><option value="udp">UDP-Port 53 (DNS) · UDP-Scan</option></select>
+        </div>
+        <div class="field">
+          <label for="flRule">Firewall-Regel</label>
+          <select id="flRule">
+            <option value="accept">ACCEPT – durchlassen</option>
+            <option value="drop">DROP – still verwerfen</option>
+            <option value="rport">REJECT – ICMP port unreachable</option>
+            <option value="radmin">REJECT – ICMP admin prohibited</option>
+            <option value="rrst">REJECT – TCP-Reset (nur TCP)</option>
+          </select>
+        </div>
+        <label class="chk"><input type="checkbox" id="flRun" checked> <span>Dienst läuft auf dem Ziel</span></label>
+        <button type="button" class="btn ghost" id="flReplay">Abspielen</button>
+      </div>
+      <div class="fl-grid">
+        <div class="fl-fig"><svg id="flSvg" viewBox="0 0 530 280" role="img" aria-label="Paketverlauf zwischen Nmap, Firewall und Zielsystem"></svg></div>
+        <div class="fl-res">
+          <p class="fl-cap">Nmap meldet</p>
+          <p class="fl-state" id="flState" aria-live="polite"></p>
+          <p class="why" id="flWhy"></p>
+          <div class="term"><div class="term-bar"><span>Regel auf dem Ziel (iptables)</span></div><pre id="flRuleOut" class="mono"></pre></div>
+          <div class="term"><div class="term-bar"><span>Simulierte Ausgabe</span></div><pre id="flOut" class="mono"></pre></div>
+        </div>
+      </div>
+      <h4 class="mx-title">Alle Kombinationen auf einen Blick</h4>
+      <p class="note">Klicke auf ein Feld, um die Kombination oben abzuspielen. Rot umrandet: Der Dienst läuft, aber Nmap meldet closed.</p>
+      <div class="scroll"><table class="matrix stack" id="flMatrix"></table></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<nav class="band pager" aria-label="Weiterblättern">
+  <div class="wrap pager-in">
+    <a class="pg prev" href="funktionsweise.html"><small>Zurück</small>Funktionsweise von Nmap</a>
+    <a class="pg mid" href="index.html#inhalt">Inhaltsverzeichnis</a>
+    <a class="pg next" href="simulation.html"><small>Weiter</small>Portscan-Simulation</a>
+  </div>
+</nav>
+
+<footer class="band foot">
+  <div class="wrap">Lernprodukt Modul 182 · LB2 · Thema 6.4: Nmap (Network Mapper) · <a href="index.html#inhalt">Inhaltsverzeichnis</a></div>
+</footer>
+
+<script src="script.js"></script>
+<script src="labs.js"></script>
+</body>
+</html>

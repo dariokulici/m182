@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wissensquiz · Nmap verstehen</title>
+<meta name="claude:search" content="Wissensquiz – Teil der Lernseite Nmap verstehen (Modul 182). Neun Fragen zu Ports, Scans und Schutzmassnahmen mit Erklärungen. Interaktiv: Quiz mit Auswertung.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600;7..72,700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top">
+  <a class="brand" href="index.html">Nmap verstehen</a>
+  <nav class="scroll" aria-label="Seiten">
+    <a href="index.html">Start</a>
+    <a href="grundlagen.html">Grundlagen</a>
+    <a href="funktionsweise.html">Funktionsweise</a>
+    <a href="portzustaende.html">Portzustände</a>
+    <a href="simulation.html">Simulation</a>
+    <a href="praxis.html">Praxis</a>
+    <a href="interpretation.html">Interpretation</a>
+    <a href="sicherheit.html">Sicherheit</a>
+    <a href="quiz.html" aria-current="page" class="cur">Quiz</a>
+    <a href="vorgehen.html">Vorgehen</a>
+  </nav>
+</header>
+
+<main>
+<section class="band alt" id="quiz">
+  <div class="wrap">
+    <p class="crumb"><a href="index.html">Start</a> › 8. Wissensquiz</p>
+
+    <h1>Wissensquiz</h1>
+    <p class="lead narrow">Neun Fragen zu Ports, Scans und ihrer Bedeutung. Nach jeder Antwort erscheint eine kurze Erklärung.</p>
+    <div class="quiz">
+      <div class="progress" aria-hidden="true"><i id="qzBar"></i></div>
+      <p class="count" id="qzCount"></p>
+      <div id="qzBody" aria-live="polite"></div>
+      <div class="row">
+        <button type="button" class="btn primary" id="qzNext" disabled>Weiter</button>
+        <button type="button" class="btn ghost" id="qzRestart">Neu starten</button>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<nav class="band pager" aria-label="Weiterblättern">
+  <div class="wrap pager-in">
+    <a class="pg prev" href="sicherheit.html"><small>Zurück</small>Systemsicherheit</a>
+    <a class="pg mid" href="index.html#inhalt">Inhaltsverzeichnis</a>
+    <a class="pg next" href="vorgehen.html"><small>Weiter</small>Vorgehen</a>
+  </div>
+</nav>
+
+<footer class="band foot">
+  <div class="wrap">Lernprodukt Modul 182 · LB2 · Thema 6.4: Nmap (Network Mapper) · <a href="index.html#inhalt">Inhaltsverzeichnis</a></div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

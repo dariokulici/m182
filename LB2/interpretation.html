@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interpretation und Grenzen · Nmap verstehen</title>
+<meta name="claude:search" content="Interpretation und Grenzen – Teil der Lernseite Nmap verstehen (Modul 182). Was ein Scan zuverlässig zeigt, wo er täuschen kann und warum -sV den Unterschied macht. Interaktiv: Vergleich zweier Ausgaben.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600;7..72,700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top">
+  <a class="brand" href="index.html">Nmap verstehen</a>
+  <nav class="scroll" aria-label="Seiten">
+    <a href="index.html">Start</a>
+    <a href="grundlagen.html">Grundlagen</a>
+    <a href="funktionsweise.html">Funktionsweise</a>
+    <a href="portzustaende.html">Portzustände</a>
+    <a href="simulation.html">Simulation</a>
+    <a href="praxis.html">Praxis</a>
+    <a href="interpretation.html" aria-current="page" class="cur">Interpretation</a>
+    <a href="sicherheit.html">Sicherheit</a>
+    <a href="quiz.html">Quiz</a>
+    <a href="vorgehen.html">Vorgehen</a>
+  </nav>
+</header>
+
+<main>
+<section class="band alt" id="grenzen">
+  <div class="wrap">
+    <p class="crumb"><a href="index.html">Start</a> › 6. Interpretation und Grenzen</p>
+
+    <h1>Ergebnisse richtig lesen – und ihre Grenzen kennen</h1>
+    <p class="lead narrow">Ein Scan ist eine Momentaufnahme aus einer bestimmten Position im Netzwerk. Er beantwortet die Frage «Was ist von hier aus erreichbar?» – nicht «Ist das System sicher?».</p>
+
+    <div class="cols2">
+      <div>
+        <h3 class="sub" id="was-ein-scan-zuverlaessig-zeigt">Was ein Scan zuverlässig zeigt</h3>
+        <ul class="facts good">
+          <li><b>Erreichbarkeit:</b> Welche Hosts antworten und welche Ports von meinem Standort aus offen sind.</li>
+          <li><b>Angriffsfläche:</b> Jeder offene Port ist ein Eingang, über den ein Dienst angesprochen werden kann.</li>
+          <li><b>Firewall-Hinweise:</b> «filtered» zeigt, dass etwas Pakete verwirft oder blockiert.</li>
+          <li><b>Veränderungen:</b> Ein Vergleich mit früheren Scans zeigt neu geöffnete oder vergessene Dienste.</li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="sub" id="wo-seine-grenzen-liegen">Wo seine Grenzen liegen</h3>
+        <ul class="facts bad">
+          <li><b>Offen heisst nicht verwundbar:</b> Ein aktueller, gut konfigurierter Webserver auf Port 443 ist gewollt.</li>
+          <li><b>Dienstname ohne -sV ist geraten:</b> Nmap leitet ihn nur aus der Portnummer ab. Läuft SSH auf Port 8080, steht dort «http-proxy».</li>
+          <li><b>Versionen können täuschen:</b> Banner lassen sich ändern oder verbergen; Distributionen flicken Lücken oft ohne Versionswechsel.</li>
+          <li><b>Standort bestimmt Ergebnis:</b> Im LAN sieht man andere Ports als aus dem Internet, weil Firewalls unterschiedlich filtern.</li>
+          <li><b>Filtered ist nicht unsichtbar:</b> Ein Dienst hinter der Firewall kann aus einem anderen Netz erreichbar sein.</li>
+          <li><b>UDP ist unscharf:</b> Fehlende Antworten ergeben «open|filtered» – das kann beides sein.</li>
+          <li><b>Nur Top-1000:</b> Ohne <code>-p-</code> werden über 64 000 TCP-Ports nicht geprüft.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="lab-box" id="ausgabeleser">
+      <div class="lab-head">
+        <h3 class="sub" id="eine-nmap-ausgabe-zeile-fuer-zeile-lesen">Eine Nmap-Ausgabe Zeile für Zeile lesen</h3>
+        <p class="badge b-sim">Konstruiertes Beispiel</p>
+      </div>
+      <p class="narrow">Klicke auf eine Zeile (oder nutze die Pfeiltasten), um zu sehen, was sie bedeutet und wie sie aus Sicht der Sicherheit zu bewerten ist.</p>
+      <div class="row ol-bar">
+        <div class="seg-ctl" id="olFilter" role="group" aria-label="Zeilen filtern">
+          <button type="button" data-f="all" class="on" aria-pressed="true">Alle</button>
+          <button type="button" data-f="risiko" aria-pressed="false">Risiken</button>
+          <button type="button" data-f="pruefen" aria-pressed="false">Prüfen</button>
+          <button type="button" data-f="info" aria-pressed="false">Infos</button>
+        </div>
+        <span class="count" id="olSum"></span>
+      </div>
+      <div class="ol-grid">
+        <div class="term">
+          <div class="term-bar"><span>$ sudo nmap -sV --reason 192.168.56.20</span></div>
+          <div class="ol-lines mono" id="olLines" role="list"></div>
+        </div>
+        <aside class="ol-side">
+          <div class="ol-panel" id="olPanel" aria-live="polite"></div>
+          <div class="row">
+            <button type="button" class="btn" id="olPrev">Vorherige Zeile</button>
+            <button type="button" class="btn primary" id="olNext">Nächste Zeile</button>
+          </div>
+        </aside>
+      </div>
+    </div>
+
+    <h3 class="sub" id="einfacher-scan-oder-diensterkennung">Einfacher Scan oder Diensterkennung?</h3>
+    <div class="compare">
+      <div class="term">
+        <div class="term-bar"><span>nmap 192.168.56.20 · Beispiel</span></div>
+<pre class="mono">PORT     STATE SERVICE
+22/tcp   open  ssh
+80/tcp   open  http
+8080/tcp open  http-proxy</pre>
+      </div>
+      <div class="term">
+        <div class="term-bar"><span>nmap -sV 192.168.56.20 · Beispiel</span></div>
+<pre class="mono">PORT     STATE SERVICE VERSION
+22/tcp   open  ssh     OpenSSH 9.2p1 Debian 2
+80/tcp   open  http    Apache httpd 2.4.57
+8080/tcp open  ssh     OpenSSH 9.2p1 Debian 2</pre>
+      </div>
+    </div>
+    <p class="note">Konstruiertes Beispiel zur Erklärung, nicht aus unserer Testumgebung. Ohne <code>-sV</code> hätte man den zweiten SSH-Zugang auf Port 8080 für einen Webproxy gehalten.</p>
+  </div>
+</section>
+</main>
+
+<nav class="band pager" aria-label="Weiterblättern">
+  <div class="wrap pager-in">
+    <a class="pg prev" href="praxis.html"><small>Zurück</small>Praxis: echte Scans</a>
+    <a class="pg mid" href="index.html#inhalt">Inhaltsverzeichnis</a>
+    <a class="pg next" href="sicherheit.html"><small>Weiter</small>Systemsicherheit</a>
+  </div>
+</nav>
+
+<footer class="band foot">
+  <div class="wrap">Lernprodukt Modul 182 · LB2 · Thema 6.4: Nmap (Network Mapper) · <a href="index.html#inhalt">Inhaltsverzeichnis</a></div>
+</footer>
+
+<script src="labs.js"></script>
+</body>
+</html>
